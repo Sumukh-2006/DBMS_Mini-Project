@@ -11,14 +11,14 @@
 
 | # | Evaluator Rubric Deliverable | Repository Status | File / Artifact Location | Viva Verification Command / Action |
 |---|---|---|---|---|
-| **2** | **Hardcopy of ER Diagram** | ✅ **READY** | [ER_DIAGRAM_PRINTABLE.html](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/docs/ER_DIAGRAM_PRINTABLE.html) <br> [03_er_diagram.md](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/docs/03_er_diagram.md) | Open `docs/ER_DIAGRAM_PRINTABLE.html` in Chrome/Safari & press `Cmd+P` (Print to PDF / Paper). |
-| **3** | **Hardcopy of Relational Schema (Strong & Weak Entities)** | ✅ **READY** | [RELATIONAL_SCHEMA_PRINTABLE.html](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/docs/RELATIONAL_SCHEMA_PRINTABLE.html) <br> [04_relational_schema.md](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/docs/04_relational_schema.md) | Open `docs/RELATIONAL_SCHEMA_PRINTABLE.html` in browser & press `Cmd+P`. Explicitly categorizes all 17 relations. |
-| **4** | **DDL Statements** | ✅ **READY** | [all_ddl.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/all_ddl.sql) <br> [001_init.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/migrations/001_init.sql) | Full DDL statements with Keys, Constraints, Indexes, Views, Functions, Triggers, and Procedures. |
-| **5** | **A .sql file ready for all DDL commands** | ✅ **READY** | [db/all_ddl.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/all_ddl.sql) | Single consolidated 53 KB master SQL script containing 100% of DDL commands in correct order. |
-| **6** | **"SHOW CREATE TABLE" for any table** | ✅ **READY** | [scripts/show_table.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/scripts/show_table.js) | Run: `npm run db:show-table -- application` or in `psql`: `\d+ <table>` |
-| **7** | **DML commands (all INSERT commands in a separate sql file)** | ✅ **READY** | [db/all_dml.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/all_dml.sql) | Single consolidated 52 KB master SQL script containing all INSERT statements for all 17 tables. |
+| **2** | **Hardcopy of ER Diagram** | ✅ **READY** | [ER_DIAGRAM_PRINTABLE.html](ER_DIAGRAM_PRINTABLE.html) <br> [03_er_diagram.md](03_er_diagram.md) | Open `docs/ER_DIAGRAM_PRINTABLE.html` in Chrome/Safari & press `Cmd+P` (Print to PDF / Paper). |
+| **3** | **Hardcopy of Relational Schema (Strong & Weak Entities)** | ✅ **READY** | [RELATIONAL_SCHEMA_PRINTABLE.html](RELATIONAL_SCHEMA_PRINTABLE.html) <br> [04_relational_schema.md](04_relational_schema.md) | Open `docs/RELATIONAL_SCHEMA_PRINTABLE.html` in browser & press `Cmd+P`. Explicitly categorizes all 17 relations. |
+| **4** | **DDL Statements** | ✅ **READY** | [all_ddl.sql](../db/all_ddl.sql) <br> [001_init.sql](../db/migrations/001_init.sql) | Full DDL statements with Keys, Constraints, Indexes, Views, Functions, Triggers, and Procedures. |
+| **5** | **A .sql file ready for all DDL commands** | ✅ **READY** | [db/all_ddl.sql](../db/all_ddl.sql) | Single consolidated 53 KB master SQL script containing 100% of DDL commands in correct order. |
+| **6** | **"SHOW CREATE TABLE" for any table** | ✅ **READY** | [scripts/show_table.js](../scripts/show_table.js) | Run: `npm run db:show-table -- application` or in `psql`: `\d+ <table>` |
+| **7** | **DML commands (all INSERT commands in a separate sql file)** | ✅ **READY** | [db/all_dml.sql](../db/all_dml.sql) | Single consolidated 52 KB master SQL script containing all INSERT statements for all 17 tables. |
 | **8** | **UI — CRUD operations verified** | ✅ **READY** | Next.js Interface at `http://localhost:3000` | Complete CRUD matrix across Student, Recruiter, and Admin portals. |
-| **9** | **Advanced queries (Nested, Triggers, Functions, Procedures)** | ✅ **READY** | [scripts/demo_triggers.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/scripts/demo_triggers.js) <br> [09_important_queries.md](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/docs/09_important_queries.md) | Run: `npm run db:demo-triggers` to demonstrate before/after of 4 triggers with proof. Code locations detailed below. |
+| **9** | **Advanced queries (Nested, Triggers, Functions, Procedures)** | ✅ **READY** | [scripts/demo_triggers.js](../scripts/demo_triggers.js) <br> [09_important_queries.md](09_important_queries.md) | Run: `npm run db:demo-triggers` to demonstrate before/after of 4 triggers with proof. Code locations detailed below. |
 | **10** | **Without error, UI gives output in Next.js interface** | ✅ **READY** | Port `3000` (PID active) | All 20 page routes return HTTP 200 OK. 40/40 tests pass. Next.js build clean. |
 
 ---
@@ -74,13 +74,13 @@ Press `Cmd+P` -> Save as PDF -> Portrait A4.
 
 ## 4. Deliverables 4 & 5: DDL Statements & Consolidated Master File
 
-- **Master Consolidated File:** [db/all_ddl.sql](file:///Users/Sumukh_Shandilya/Documents/PES UNIVERSITY/V SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/all_ddl.sql) (53.7 KB)
+- **Master Consolidated File:** [db/all_ddl.sql](../db/all_ddl.sql) (53.7 KB)
 - **Organized Migrations:**
-  1. [001_init.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/migrations/001_init.sql) — Extensions, Custom ENUMs, 17 Normalized Tables, Foreign Keys, CHECK constraints.
-  2. [002_indexes.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/migrations/002_indexes.sql) — B-tree, Partial Unique Index, GIN Trigram, HNSW 384-d Vector Index.
-  3. [003_views.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/migrations/003_views.sql) — Views (`v_student_pipeline`, `v_posting_funnel`, `v_department_placement`) and Materialized View (`mv_skill_demand`).
-  4. [004_functions_triggers.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/migrations/004_functions_triggers.sql) — Stored procedures, triggers, audit functions, and concurrency locks.
-  5. [005_alter_demo.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/migrations/005_alter_demo.sql) — Explicit `ALTER TABLE ... ADD COLUMN`, `ALTER TABLE ... ADD CONSTRAINT`, `DROP VIEW`, `DROP INDEX` demonstrating rubric criterion 5.
+  1. [001_init.sql](../db/migrations/001_init.sql) — Extensions, Custom ENUMs, 17 Normalized Tables, Foreign Keys, CHECK constraints.
+  2. [002_indexes.sql](../db/migrations/002_indexes.sql) — B-tree, Partial Unique Index, GIN Trigram, HNSW 384-d Vector Index.
+  3. [003_views.sql](../db/migrations/003_views.sql) — Views (`v_student_pipeline`, `v_posting_funnel`, `v_department_placement`) and Materialized View (`mv_skill_demand`).
+  4. [004_functions_triggers.sql](../db/migrations/004_functions_triggers.sql) — Stored procedures, triggers, audit functions, and concurrency locks.
+  5. [005_alter_demo.sql](../db/migrations/005_alter_demo.sql) — Explicit `ALTER TABLE ... ADD COLUMN`, `ALTER TABLE ... ADD CONSTRAINT`, `DROP VIEW`, `DROP INDEX` demonstrating rubric criterion 5.
 
 ---
 
@@ -112,7 +112,7 @@ docker exec interntrack_postgres pg_dump -U postgres -d interntrack_db --schema-
 
 ## 6. Deliverable 7: DML Commands in a Separate SQL File
 
-- **Master File:** [db/all_dml.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/db/all_dml.sql) (52.4 KB)
+- **Master File:** [db/all_dml.sql](../db/all_dml.sql) (52.4 KB)
 - Contains complete pure `INSERT INTO` statements with realistic placement data for:
   - 12 User Accounts (`app_user` with bcrypt hashes)
   - 7 Companies (`company` — Google, Microsoft, Amazon, Adobe, Cisco, etc.)
@@ -224,13 +224,13 @@ npm run db:demo-triggers
 
 | Procedure / Function Name | Type | Purpose | File Path in Codebase | Line Number |
 |---|---|---|---|---|
-| **`sp_apply`** | Stored Procedure | Handles application validation, CGPA cutoffs, max applications quota. | [app/api/student/apply/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/app/api/student/apply/route.js#L33) | Line 33 |
-| **`sp_advance_stage`** | Stored Procedure | Validates legal state machine transitions and logs stage history. | [app/api/recruiter/applications/bulk-stage/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/app/api/recruiter/applications/bulk-stage/route.js#L90) <br> [app/api/recruiter/interviews/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/app/api/recruiter/interviews/route.js#L71) | Line 90 <br> Line 71 |
-| **`sp_issue_offer`** | Stored Procedure | Verifies openings and transitions applicant stage to `'Offered'`. | [app/api/recruiter/offers/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/app/api/recruiter/offers/route.js#L35) | Line 35 |
-| **`sp_accept_offer`** | Stored Procedure | Concurrency-safe acceptance with `SELECT ... FOR UPDATE` row lock and auto-withdrawal of competing offers. | [app/api/student/offers/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/app/api/student/offers/route.js#L62) | Line 62 |
-| **`sp_refresh_skill_demand_mv`** | Stored Function / Procedure | Refreshes the materialized view `mv_skill_demand` concurrently. | [app/api/admin/analytics/skill-demand/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/app/api/admin/analytics/skill-demand/route.js#L41) | Line 41 |
-| **`fn_match_score`** | Stored Function | Computes candidate domain skill overlap score (0–100). | [app/api/student/postings/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/app/api/student/postings/route.js#L105) <br> [app/api/student/recommendations/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/app/api/student/recommendations/route.js#L46) | Line 105 <br> Line 46 |
-| **`fn_interview_clash`** | Stored Function | Detects overlapping interview intervals using `OVERLAPS`. | [app/api/student/interviews/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project/Repo/DBMS_Mini-Project/app/api/student/interviews/route.js#L34) | Line 34 |
+| **`sp_apply`** | Stored Procedure | Handles application validation, CGPA cutoffs, max applications quota. | [app/api/student/apply/route.js](../app/api/student/apply/route.js#L33) | Line 33 |
+| **`sp_advance_stage`** | Stored Procedure | Validates legal state machine transitions and logs stage history. | [app/api/recruiter/applications/bulk-stage/route.js](../app/api/recruiter/applications/bulk-stage/route.js#L90) <br> [app/api/recruiter/interviews/route.js](../app/api/recruiter/interviews/route.js#L71) | Line 90 <br> Line 71 |
+| **`sp_issue_offer`** | Stored Procedure | Verifies openings and transitions applicant stage to `'Offered'`. | [app/api/recruiter/offers/route.js](../app/api/recruiter/offers/route.js#L35) | Line 35 |
+| **`sp_accept_offer`** | Stored Procedure | Concurrency-safe acceptance with `SELECT ... FOR UPDATE` row lock and auto-withdrawal of competing offers. | [app/api/student/offers/route.js](../app/api/student/offers/route.js#L62) | Line 62 |
+| **`sp_refresh_skill_demand_mv`** | Stored Function / Procedure | Refreshes the materialized view `mv_skill_demand` concurrently. | [app/api/admin/analytics/skill-demand/route.js](../app/api/admin/analytics/skill-demand/route.js#L41) | Line 41 |
+| **`fn_match_score`** | Stored Function | Computes candidate domain skill overlap score (0–100). | [app/api/student/postings/route.js](../app/api/student/postings/route.js#L105) <br> [app/api/student/recommendations/route.js](../app/api/student/recommendations/route.js#L46) | Line 105 <br> Line 46 |
+| **`fn_interview_clash`** | Stored Function | Detects overlapping interview intervals using `OVERLAPS`. | [app/api/student/interviews/route.js](../app/api/student/interviews/route.js#L34) | Line 34 |
 
 ---
 

@@ -688,7 +688,7 @@ app/
 ## 8. Official Deliverables & Viva Defense Answers
 
 ### Deliverables 4 & 5: DDL Statements & Consolidated Master File
-- **Master Consolidated File:** [db/all_ddl.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/db/all_ddl.sql) (53.7 KB)
+- **Master Consolidated File:** [db/all_ddl.sql](../db/all_ddl.sql) (53.7 KB)
 - **Granular Migrations:**
   - `001_init.sql`: Extensions, 7 ENUMs, 17 Normalized Tables, Foreign Keys, CHECK constraints.
   - `002_indexes.sql`: B-tree, Partial Unique Index, GIN Trigram, HNSW 384-d Vector Index.
@@ -733,7 +733,7 @@ ALTER TABLE ONLY public.application ADD CONSTRAINT fk_app_student FOREIGN KEY (s
 ---
 
 ### Deliverable 7: DML Commands in Separate SQL File
-- **Master File:** [db/all_dml.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/db/all_dml.sql) (52.4 KB)
+- **Master File:** [db/all_dml.sql](../db/all_dml.sql) (52.4 KB)
 - Contains complete `INSERT INTO` statements across all 17 normalized relations:
   - 12 User Accounts (`app_user` with bcrypt salt hashes)
   - 7 Companies (`company` — Google, Microsoft, Amazon, Adobe, Cisco, etc.)
@@ -772,28 +772,28 @@ npm run db:demo-triggers
 ```
 
 1. **`trg_stage_history_immutable` (Append-Only Audit Guarantee):**
-   - **Code:** [db/migrations/004_functions_triggers.sql#L104-L121](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/db/migrations/004_functions_triggers.sql#L104-L121)
+   - **Code:** [db/migrations/004_functions_triggers.sql#L104-L121](../db/migrations/004_functions_triggers.sql#L104-L121)
    - **Before:** Record in `application_stage_history` has `to_stage = 'Shortlisted'`.
    - **Action:** Attempt fraudulent update: `UPDATE application_stage_history SET to_stage = 'Accepted' WHERE history_id = 1;`
    - **Proof:** Trigger fires and aborts: `ERROR: Audit and stage history records are strictly append-only and immutable. Operation UPDATE blocked.`
    - **After:** Record remains untouched.
 
 2. **`trg_block_late_apply` (Application Deadline Enforcement):**
-   - **Code:** [db/migrations/004_functions_triggers.sql#L83-L102](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/db/migrations/004_functions_triggers.sql#L83-L102)
+   - **Code:** [db/migrations/004_functions_triggers.sql#L83-L102](../db/migrations/004_functions_triggers.sql#L83-L102)
    - **Before:** Posting deadline set in the past (`CURRENT_TIMESTAMP - INTERVAL '1 hour'`).
    - **Action:** Student attempts insertion: `INSERT INTO application (student_id, posting_id) VALUES (1, 4);`
    - **Proof:** Trigger fires and aborts: `ERROR: Application deadline has passed for this posting.`
    - **After:** 0 rows inserted into `application`.
 
 3. **`trg_interview_clash` (Interview Temporal Collision Detection):**
-   - **Code:** [db/migrations/004_functions_triggers.sql#L145-L168](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/db/migrations/004_functions_triggers.sql#L145-L168)
+   - **Code:** [db/migrations/004_functions_triggers.sql#L145-L168](../db/migrations/004_functions_triggers.sql#L145-L168)
    - **Before:** Existing interview scheduled from `10:00 AM - 10:45 AM`.
    - **Action:** Attempt to schedule round at `10:15 AM`.
    - **Proof:** Trigger fires and aborts: `ERROR: Interview schedule conflict detected! Student ID 1 already has another interview in this time slot.`
    - **After:** Candidate calendar remains free of collisions.
 
 4. **`trg_app_stage_audit` (Autonomous Audit Trail Insertion):**
-   - **Code:** [db/migrations/004_functions_triggers.sql#L61-L81](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/db/migrations/004_functions_triggers.sql#L61-L81)
+   - **Code:** [db/migrations/004_functions_triggers.sql#L61-L81](../db/migrations/004_functions_triggers.sql#L61-L81)
    - **Before:** History records count for Application 4 = 0.
    - **Action:** Recruiter updates stage: `UPDATE application SET current_stage = 'Interview' WHERE application_id = 4;`
    - **Proof:** Trigger automatically executes and inserts audit row with `from_stage = 'Shortlisted'`, `to_stage = 'Interview'`, and `changed_at = CURRENT_TIMESTAMP`.
@@ -804,13 +804,13 @@ npm run db:demo-triggers
 
 | Routine Name | Type | Purpose | File Path in Next.js Codebase | Line Number |
 |---|---|---|---|---|
-| **`sp_apply`** | Stored Procedure | Validates CGPA cutoffs, max applications quota, and inserts application. | [app/api/student/apply/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/app/api/student/apply/route.js#L32-L35) | Line 33 |
-| **`sp_advance_stage`** | Stored Procedure | Validates state machine transition rules and logs audit trail. | [app/api/recruiter/applications/bulk-stage/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/app/api/recruiter/applications/bulk-stage/route.js#L89-L92) <br> [app/api/recruiter/interviews/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/app/api/recruiter/interviews/route.js#L71) | Line 90 <br> Line 71 |
-| **`sp_issue_offer`** | Stored Procedure | Verifies openings and transitions applicant stage to `'Offered'`. | [app/api/recruiter/offers/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/app/api/recruiter/offers/route.js#L34-L43) | Line 35 |
-| **`sp_accept_offer`** | Stored Procedure | Concurrency-safe acceptance with `SELECT ... FOR UPDATE` row locks and auto-withdrawal of competing offers. | [app/api/student/offers/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/app/api/student/offers/route.js#L61-L63) | Line 62 |
-| **`sp_refresh_skill_demand_mv`** | Stored Function / Procedure | Refreshes materialized view `mv_skill_demand` concurrently. | [app/api/admin/analytics/skill-demand/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/app/api/admin/analytics/skill-demand/route.js#L59-L61) | Line 60 |
-| **`fn_match_score`** | Stored Function | Computes candidate technical skill overlap percentage score (0–100). | [app/api/student/postings/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/app/api/student/postings/route.js#L104-L106) | Line 105 |
-| **`fn_interview_clash`** | Stored Function | Detects overlapping interview schedule intervals via PostgreSQL `OVERLAPS`. | [app/api/student/interviews/route.js](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/app/api/student/interviews/route.js#L33-L35) | Line 34 |
+| **`sp_apply`** | Stored Procedure | Validates CGPA cutoffs, max applications quota, and inserts application. | [app/api/student/apply/route.js](../app/api/student/apply/route.js#L32-L35) | Line 33 |
+| **`sp_advance_stage`** | Stored Procedure | Validates state machine transition rules and logs audit trail. | [app/api/recruiter/applications/bulk-stage/route.js](../app/api/recruiter/applications/bulk-stage/route.js#L89-L92) <br> [app/api/recruiter/interviews/route.js](../app/api/recruiter/interviews/route.js#L71) | Line 90 <br> Line 71 |
+| **`sp_issue_offer`** | Stored Procedure | Verifies openings and transitions applicant stage to `'Offered'`. | [app/api/recruiter/offers/route.js](../app/api/recruiter/offers/route.js#L34-L43) | Line 35 |
+| **`sp_accept_offer`** | Stored Procedure | Concurrency-safe acceptance with `SELECT ... FOR UPDATE` row locks and auto-withdrawal of competing offers. | [app/api/student/offers/route.js](../app/api/student/offers/route.js#L61-L63) | Line 62 |
+| **`sp_refresh_skill_demand_mv`** | Stored Function / Procedure | Refreshes materialized view `mv_skill_demand` concurrently. | [app/api/admin/analytics/skill-demand/route.js](../app/api/admin/analytics/skill-demand/route.js#L59-L61) | Line 60 |
+| **`fn_match_score`** | Stored Function | Computes candidate technical skill overlap percentage score (0–100). | [app/api/student/postings/route.js](../app/api/student/postings/route.js#L104-L106) | Line 105 |
+| **`fn_interview_clash`** | Stored Function | Detects overlapping interview schedule intervals via PostgreSQL `OVERLAPS`. | [app/api/student/interviews/route.js](../app/api/student/interviews/route.js#L33-L35) | Line 34 |
 
 ---
 
@@ -964,10 +964,10 @@ Here is the exact item-by-item verification against the university grading sheet
 | **1. Domain Scope** | Real-world application, multi-user roles, meaningful lifecycle | 3 distinct authenticated portals (Student, Recruiter, Admin), 7-stage finite state machine. | Section 1 & Section 4 |
 | **2. ER Diagram** | Strong, weak, associative entities labeled with cardinalities | Categorizes all 17 relations, distinguishes partial keys (`round_no`), displays $1:1, 1:N, M:N$ ratios. | Section 3.1 & 3.2 <br> `docs/ER_DIAGRAM_PRINTABLE.html` |
 | **3. Relational Schema & Normalization** | Strict 3NF/BCNF decomposition, candidate keys, no update anomalies | Formal functional dependency proofs for `student`, `application`, `offer`, and bridge relations. | Section 3.3 & 3.5 |
-| **4. DDL Statements** | Comprehensive DDL with constraints, sequences, custom types | 7 ENUM types, 17 tables, 14 foreign keys, CHECK constraints (`chk_student_cgpa`, `chk_offer_stipend`). | [db/all_ddl.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/db/all_ddl.sql) |
-| **5. Consolidated DDL File** | A single `.sql` file executing all DDL in correct dependency order | 53.7 KB master script containing 100% of schema definitions, indexes, views, and functions. | [db/all_ddl.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/db/all_ddl.sql) |
+| **4. DDL Statements** | Comprehensive DDL with constraints, sequences, custom types | 7 ENUM types, 17 tables, 14 foreign keys, CHECK constraints (`chk_student_cgpa`, `chk_offer_stipend`). | [db/all_ddl.sql](../db/all_ddl.sql) |
+| **5. Consolidated DDL File** | A single `.sql` file executing all DDL in correct dependency order | 53.7 KB master script containing 100% of schema definitions, indexes, views, and functions. | [db/all_ddl.sql](../db/all_ddl.sql) |
 | **6. SHOW CREATE TABLE** | Ability to reproduce exact `CREATE TABLE` DDL for any selected relation | Automated inspection script displaying `psql \d+` specs and standard ANSI SQL DDL statements. | `npm run db:show-table -- application` |
-| **7. DML Master File** | Pure `INSERT INTO` statements isolated from DDL | 52.4 KB master script with realistic seeded data for 12 accounts, 7 companies, 5 postings, offers, and embeddings. | [db/all_dml.sql](file:///Users/Sumukh_Shandilya/Documents/PES%20UNIVERSITY/V%20SEM/DBMS/Mini-Project%202/InternTrack_FINAL/db/all_dml.sql) |
+| **7. DML Master File** | Pure `INSERT INTO` statements isolated from DDL | 52.4 KB master script with realistic seeded data for 12 accounts, 7 companies, 5 postings, offers, and embeddings. | [db/all_dml.sql](../db/all_dml.sql) |
 | **8. UI CRUD Verification** | End-to-end Create, Read, Update, Delete/Withdraw workflows verified | 24 UI pages, 12 REST API endpoints, full lifecycle from posting creation to offer acceptance. | Section 5 & Section 8 (Deliverable 8) |
 | **9. Advanced Queries & Triggers** | Stored procedures, functions, triggers demonstrated before and after | 4 live trigger demonstrations with exceptions and proofs; exact Next.js line number citations. | `npm run db:demo-triggers` <br> Section 8 (Deliverable 9) |
 | **10. Concurrency & High Load** | Multi-user race condition prevention under concurrent traffic | 20 parallel transactions stress tested in 36ms using `SELECT ... FOR UPDATE` with zero race conditions. | `node tests/live_stress_test.js` |

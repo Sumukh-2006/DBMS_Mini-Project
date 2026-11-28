@@ -12,7 +12,7 @@
 
 <br/>
 
-**A production-grade, polyglot campus placement platform powered by PostgreSQL 16 + pgvector and MongoDB 7.0.**  
+**A polyglot campus placement platform powered by PostgreSQL 16 + pgvector and MongoDB 7.0.**  
 *Enforces university bylaws, atomic offer acceptance cascades, interview collision detection, and AI semantic vector matching.*
 
 <br/>
@@ -107,7 +107,7 @@ graph TD
 
 ### 2. Clone & Spin up Containers
 ```bash
-git clone https://github.com/your-username/interntrack.git
+git clone https://github.com/Sumukh-2006/DBMS_Mini-Project.git
 cd interntrack
 
 # Start PostgreSQL 16 (pgvector) and MongoDB 7.0
@@ -321,5 +321,5 @@ Every aspect of this project is documented in the [`docs/`](./docs) folder:
 
 <div align="center">
 
-Developed by Sumukh Shandilya!
+Developed by Sumukh Shandilya and Phant0m (test suite & validation)
 </div>
